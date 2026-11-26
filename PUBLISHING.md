@@ -26,10 +26,10 @@ Repository; in GitHub Actions werden sie als `ORG_GRADLE_PROJECT_<name>` aus Sec
 
 | Gradle-Property | GitHub-Secret | Inhalt |
 |---|---|---|
-| `mavenCentralUsername` | `MAVEN_CENTRAL_USERNAME` | Benutzername des User Tokens |
-| `mavenCentralPassword` | `MAVEN_CENTRAL_PASSWORD` | Passwort des User Tokens |
-| `signingInMemoryKey` | `SIGNING_IN_MEMORY_KEY` | privater GPG-Schlüssel, ASCII-armored (Inhalt der `.asc`-Datei) |
-| `signingInMemoryKeyPassword` | `SIGNING_IN_MEMORY_KEY_PASSWORD` | Passphrase des Schlüssels (leer, wenn keine) |
+| `mavenCentralUsername` | `CENTRAL_USERNAME` | Benutzername des User Tokens |
+| `mavenCentralPassword` | `CENTRAL_PASSWORD` | Passwort des User Tokens |
+| `signingInMemoryKey` | `GPG_PRIVATE_KEY` | privater GPG-Schlüssel, ASCII-armored (Inhalt der `.asc`-Datei) |
+| `signingInMemoryKeyPassword` | `GPG_PASSPHRASE` | Passphrase des Schlüssels (leer, wenn keine) |
 
 Fehlt `signingInMemoryKey`, wird nicht signiert; `publishToMavenLocal` und `zipAggregation` funktionieren dann
 trotzdem. Das Portal lehnt unsignierte Releases ab, deshalb prüft der Release-Workflow die Secrets vorab.
@@ -48,8 +48,7 @@ Portal es verlangt (`build-logic/src/main/kotlin/serp4j.published.gradle.kts`).
 
 ## Snapshots
 
-Die Version in `gradle.properties` endet zwischen Releases auf `-SNAPSHOT`. Der CI-Workflow publiziert bei jedem
-Push auf `main` Snapshots in das Snapshot-Repository des Portals, sobald die Secrets eingerichtet sind; vorher
+Die Version in `gradle.properties` endet zwischen Releases auf `-SNAPSHOT`. Der manuell gestartete CI-Workflow publiziert auf `main` Snapshots in das Snapshot-Repository des Portals, sobald die Secrets eingerichtet sind; vorher
 überspringt er den Schritt mit einem Hinweis. Von Hand:
 
 ```bash
@@ -76,9 +75,7 @@ Konsumenten binden dafür `https://central.sonatype.com/repository/maven-snapsho
    (`zipAggregation`) und sichert es **vor** dem Upload als Workflow-Artefakt `central-bundle-X.Y.Z` (30 Tage), lädt es
    dann mit `publishAggregationToCentralPortal` in das Portal und legt ein GitHub Release mit dem Changelog-Abschnitt
    an. Scheitert der Upload, lässt sich das gesicherte Bündel im Portal von Hand hochladen.
-5. Im Portal unter *Deployments* das Bündel prüfen und mit **Publish** freigeben (`publishingType = USER_MANAGED`
-   im Root-`build.gradle.kts`). Danach ist die Version nach wenigen Minuten auf Maven Central sichtbar, in der
-   Suche nach bis zu einigen Stunden.
+5. Das Portal validiert und publiziert automatisch (publishingType = AUTOMATIC). Den Status vor der Nutzung kontrollieren.
 6. Nach dem Release die Version in `gradle.properties` auf die nächste `-SNAPSHOT` anheben.
 
 ## Fehlerbilder

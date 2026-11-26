@@ -8,8 +8,8 @@ nmcpAggregation {
     centralPortal {
         username = providers.gradleProperty("mavenCentralUsername")
         password = providers.gradleProperty("mavenCentralPassword")
-        // Freigabe im Portal von Hand; "AUTOMATIC" veröffentlicht nach erfolgreicher Validierung sofort.
-        publishingType = "USER_MANAGED"
+        // Publish the validated release automatically.
+        publishingType = "AUTOMATIC"
     }
     // Alle Module, die maven-publish anwenden (Convention-Plugin serp4j.published), werden gebündelt.
     publishAllProjectsProbablyBreakingProjectIsolation()

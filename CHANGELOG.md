@@ -7,6 +7,8 @@ Alle nennenswerten Änderungen an Serp4J stehen in dieser Datei. Das Format folg
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-26
+
 ### Changed
 
 - **ADR-020 – Browser:** Serp4J startet, verwaltet und beendet keine Browser mehr. Der Host initialisiert Playwright,
